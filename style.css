@@ -1,0 +1,387 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --background: #101010;
+    --surface: #1c1c1c;
+    --surface-light: #292929;
+    --white: #fff;
+    --grey: #999;
+    --border: #353535;
+    --accent: #d4d4d4;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    background: var(--background);
+    color: var(--white);
+}
+
+button,
+select {
+    font: inherit;
+}
+
+button {
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-light);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible,
+select:focus-visible,
+.piano-key:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+button[aria-pressed="true"],
+.primary-button,
+.power-button {
+    background: var(--white);
+    color: #111;
+}
+
+.topbar {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: max(12px, env(safe-area-inset-top)) 15px 12px;
+    border-bottom: 1px solid var(--border);
+    background: #181818;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    padding: 12px 9px;
+    border-radius: 8px;
+    background: var(--white);
+    color: #111;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.power-button {
+    min-width: 58px;
+}
+
+main {
+    width: min(100%, 900px);
+    margin: auto;
+    padding: 16px 14px;
+}
+
+section {
+    margin-bottom: 15px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.section-label {
+    margin: 0 0 10px;
+    color: var(--grey);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.sound-section h2 {
+    margin: 0 0 5px;
+    font-size: 26px;
+}
+
+#soundCategory {
+    margin: 0 0 16px;
+    color: var(--grey);
+    font-size: 13px;
+}
+
+.sound-section .primary-button {
+    width: 100%;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control label {
+    color: var(--grey);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stepper output {
+    min-width: 22px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.volume-control {
+    grid-column: 1 / -1;
+}
+
+.volume-control input {
+    width: 100%;
+    min-height: 24px;
+    accent-color: var(--white);
+}
+
+section h3 {
+    margin: 0 0 13px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.mode-buttons,
+.effect-buttons,
+.bottom-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mode-buttons button,
+.effect-buttons button,
+.bottom-menu button {
+    padding: 10px 4px;
+    font-size: 10px;
+}
+
+.pad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.pad-grid[hidden] {
+    display: none;
+}
+
+.pad-grid button {
+    min-height: 54px;
+    padding: 7px 3px;
+    font-size: 9px;
+}
+
+.keyboard-section {
+    overflow: hidden;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.section-heading span {
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.keyboard {
+    display: flex;
+    position: relative;
+    height: 155px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    touch-action: pan-x;
+}
+
+.octave-keys {
+    display: flex;
+    position: relative;
+    flex: 0 0 315px;
+    height: 145px;
+}
+
+.piano-key {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    flex: 0 0 45px;
+    height: 145px;
+    padding: 0 0 8px;
+    border: 1px solid #999;
+    border-radius: 0 0 5px 5px;
+    background: #f7f7f7;
+    color: #111;
+    font-size: 9px;
+    font-weight: 700;
+    user-select: none;
+    touch-action: none;
+}
+
+.piano-key.black-key {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    translate: -50% 0;
+    flex-basis: 28px;
+    width: 28px;
+    height: 92px;
+    padding-bottom: 6px;
+    border-color: #555;
+    background: #080808;
+    color: var(--white);
+}
+
+.piano-key.active,
+.piano-key.black-key.active {
+    background: #aaa;
+    color: #111;
+}
+
+.bottom-menu {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+footer {
+    padding: 10px 20px 18px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+dialog {
+    width: min(92vw, 420px);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--white);
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 75%);
+}
+
+.sound-form {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+}
+
+.sound-form h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.sound-form label {
+    color: var(--grey);
+    font-size: 12px;
+}
+
+.sound-form select {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-light);
+    color: var(--white);
+}
+
+.dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+@media (max-width: 380px) {
+    .brand h1 {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 12px 9px;
+    }
+
+    section {
+        padding: 13px;
+    }
+
+    .piano-key {
+        flex-basis: 40px;
+    }
+
+    .octave-keys {
+        flex-basis: 280px;
+    }
+
+    .piano-key.black-key {
+        width: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

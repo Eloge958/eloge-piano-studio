@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101010">
+    <meta name="description" content="Un piano virtuel pour Éloge.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <title>Éloge Piano Studio</title>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">EPS</span>
+            <div>
+                <h1>ÉLOGE PIANO STUDIO</h1>
+                <p>PIANO NUMÉRIQUE</p>
+            </div>
+        </div>
+        <button id="powerButton" class="power-button" type="button" aria-pressed="true">ON</button>
+    </header>
+
+    <main>
+        <section class="sound-section" aria-labelledby="soundName">
+            <p class="section-label">INSTRUMENT ACTUEL</p>
+            <h2 id="soundName">Grand Piano</h2>
+            <p id="soundCategory">Piano</p>
+            <button id="soundButton" class="primary-button" type="button">CHOISIR UN SON</button>
+        </section>
+
+        <section class="controls" aria-label="Réglages du piano">
+            <div class="control">
+                <label for="transposeDown">TRANSPOSITION</label>
+                <div class="stepper">
+                    <button id="transposeDown" type="button" aria-label="Baisser la transposition">−</button>
+                    <output id="transposeValue" for="transposeDown transposeUp">0</output>
+                    <button id="transposeUp" type="button" aria-label="Augmenter la transposition">+</button>
+                </div>
+            </div>
+            <div class="control">
+                <label for="octaveDown">OCTAVE</label>
+                <div class="stepper">
+                    <button id="octaveDown" type="button" aria-label="Baisser l’octave">−</button>
+                    <output id="octaveValue" for="octaveDown octaveUp">0</output>
+                    <button id="octaveUp" type="button" aria-label="Augmenter l’octave">+</button>
+                </div>
+            </div>
+            <div class="control volume-control">
+                <label for="volume">VOLUME</label>
+                <input type="range" id="volume" min="0" max="100" value="80">
+            </div>
+        </section>
+
+        <section class="performance" aria-labelledby="performanceTitle">
+            <h3 id="performanceTitle">MODE PERFORMANCE</h3>
+            <div class="mode-buttons">
+                <button id="layerButton" type="button" aria-pressed="false">LAYER</button>
+                <button id="splitButton" type="button" aria-pressed="false">SPLIT</button>
+                <button id="padButton" type="button" aria-pressed="false">ACCORDS</button>
+            </div>
+            <div id="padGrid" class="pad-grid" hidden></div>
+        </section>
+
+        <section class="keyboard-section" aria-labelledby="keyboardTitle">
+            <div class="section-heading">
+                <h3 id="keyboardTitle">CLAVIER VIRTUEL</h3>
+                <span>3 OCTAVES</span>
+            </div>
+            <div id="keyboard" class="keyboard" aria-label="Clavier de piano"></div>
+        </section>
+
+        <section class="effects-section" aria-labelledby="effectsTitle">
+            <h3 id="effectsTitle">EFFETS</h3>
+            <div class="effect-buttons">
+                <button id="reverbButton" type="button" aria-pressed="false">RÉVERBÉRATION</button>
+                <button id="chorusButton" type="button" aria-pressed="false">CHORUS</button>
+                <button id="sustainButton" type="button" aria-pressed="false">SUSTAIN</button>
+            </div>
+        </section>
+
+        <section class="bottom-menu" aria-label="Outils">
+            <button id="recordButton" type="button">ENREGISTRER</button>
+            <button id="metronomeButton" type="button" aria-pressed="false">MÉTRONOME</button>
+            <button id="settingsButton" type="button">À PROPOS</button>
+        </section>
+    </main>
+
+    <footer>ÉLOGE PIANO STUDIO · 2026</footer>
+
+    <dialog id="soundDialog" aria-labelledby="soundDialogTitle">
+        <form method="dialog" class="sound-form">
+            <h2 id="soundDialogTitle">Choisir un instrument</h2>
+            <label for="soundSelect">60 sons disponibles</label>
+            <select id="soundSelect"></select>
+            <div class="dialog-actions">
+                <button value="cancel" type="submit">ANNULER</button>
+                <button id="confirmSound" class="primary-button" value="confirm" type="submit">CHOISIR</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
